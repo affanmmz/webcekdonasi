@@ -3,6 +3,7 @@ import cors from 'cors';
 import { scan, safeBrowsing, levelOf } from './analyzer.js';
 
 const app = express();
+app.set('trust proxy', 1);
 app.use(cors());
 app.use(express.json({ limit: '10kb' }));
 
@@ -70,7 +71,8 @@ function paginate(list, page, limit) {
   return { data: list.slice((cur - 1) * l, cur * l), page: cur, pages, total: list.length };
 }
 
-// Pembatas laju sederhana (per IP, 40 permintaan per menit)
+// Pembatas laju sederhana (per IP, 40 permintaan per menit).
+// Catatan: di serverless, hitungannya per instance, jadi cukup untuk demo.
 const hits = new Map();
 function limiter(req, res, next) {
   const now = Date.now();
@@ -121,4 +123,9 @@ app.post('/api/scan', limiter, async (req, res) => {
   });
 });
 
-app.listen(3001, () => console.log('API jalan di http://localhost:3001'));
+// Di lokal jalan lewat listen; di Vercel cukup mengekspor app.
+if (!process.env.VERCEL) {
+  app.listen(3001, () => console.log('API jalan di http://localhost:3001'));
+}
+
+export default app;
