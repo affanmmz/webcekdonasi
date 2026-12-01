@@ -1,0 +1,17 @@
+# dependensi
+node_modules/
+
+# rahasia
+.env
+.env.*
+*.pem
+
+# hasil build dan log
+dist/
+build/
+*.log
+npm-debug.log*
+
+# sistem
+.DS_Store
+Thumbs.db
