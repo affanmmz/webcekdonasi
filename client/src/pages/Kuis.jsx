@@ -20,9 +20,9 @@ export default function Kuis() {
   if (done) {
     return (
       <section className="center">
-        <h2>Skor lu</h2>
+        <h2>Skor kamu</h2>
         <div className="big">{score} / {list.length}</div>
-        <p>{score === list.length ? 'Jeli banget. Lu siap jadi penjaga donasi.' : score >= list.length - 1 ? 'Bagus. Tinggal asah sedikit lagi.' : 'Baca lagi materinya, terus coba ulang.'}</p>
+        <p>{score === list.length ? 'Jeli sekali. Kamu siap menjadi penjaga donasi.' : score >= list.length - 1 ? 'Bagus. Tinggal diasah sedikit lagi.' : 'Baca lagi materinya, lalu coba ulang.'}</p>
         <button className="btn" onClick={reset}>Ulangi</button>
       </section>
     );
